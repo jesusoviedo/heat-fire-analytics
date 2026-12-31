@@ -1,6 +1,9 @@
 # Secretos locales
 .env
 
+# Enunciado del proyecto, solo local
+contexto/
+
 # Python
 .venv/
 __pycache__/

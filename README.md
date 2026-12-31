@@ -1,5 +1,7 @@
 # heat-fire-analytics
 
+![Atardecer de calor extremo sobre cerros, con una línea de fuego y humo en el horizonte](docs/img/portada.svg)
+
 Pipeline de datos que cruza los días de calor extremo con los incendios en EE. UU., por estado y mes. Es el proyecto final del curso Introducción a la Integración de Datos de la Maestría en Inteligencia Artificial y Análisis de Datos.
 
 > **En construcción.** La entrega es el 10/01/2027. Hoy están la estructura del repositorio y la documentación de las fuentes; el pipeline todavía no funciona.
@@ -23,33 +25,9 @@ La cantidad de incendios que registra EONET depende de las fuentes que cargaba e
 
 Es el diseño previsto:
 
-```mermaid
-flowchart LR
-    noaa["NOAA NCEI<br/>clima"]
-    eonet["NASA EONET<br/>incendios"]
-    airbyte["Airbyte<br/>extracción y carga"]
-    motherduck[("MotherDuck<br/>almacenamiento")]
-    dbt["dbt<br/>transformación y tests"]
-    metabase["Metabase<br/>dashboard"]
-    prefect["Prefect<br/>orquestación"]
+![Arquitectura: Airbyte trae NOAA NCEI y NASA EONET a la capa raw de MotherDuck; dbt transforma los datos en staging, intermediate y marts y los prueba; Metabase lee los marts. Prefect dispara primero el sync y después dbt build. Airbyte, Prefect, dbt y Metabase se despliegan en GCP con Terraform.](docs/img/arquitectura.svg)
 
-    noaa --> airbyte
-    eonet --> airbyte
-    airbyte --> motherduck
-    motherduck <--> dbt
-    motherduck --> metabase
-    prefect -. "1. sincroniza" .-> airbyte
-    prefect -. "2. transforma" .-> dbt
-
-    classDef fuente fill:#ffcf87,stroke:#b8863f,color:#10204a
-    classDef servicio fill:#1d2d63,stroke:#8fa3da,color:#ffffff
-    classDef orquestador fill:#7a1f2b,stroke:#e08a94,color:#ffffff
-    class noaa,eonet fuente
-    class airbyte,motherduck,dbt,metabase servicio
-    class prefect orquestador
-```
-
-Airbyte copia los datos de las dos fuentes a MotherDuck sin transformarlos. dbt los limpia, los une por estado y mes y los prueba, siempre dentro de MotherDuck. Prefect dispara primero la carga y después la transformación, y Metabase muestra el resultado.
+Airbyte copia los datos de las dos fuentes a MotherDuck sin transformarlos. dbt los limpia, los une por estado y mes y los prueba, siempre dentro de MotherDuck. Prefect dispara primero la carga y después la transformación, y Metabase muestra el resultado. Todo menos MotherDuck se va a desplegar en GCP con Terraform.
 
 ## Estructura
 
@@ -99,7 +77,8 @@ Pendiente.
 
 El código se distribuye con la [licencia MIT](LICENSE).
 
-## Créditos de los datos
+## Créditos
 
-- Clima: [NOAA NCEI](https://www.ncei.noaa.gov/).
-- Incendios: [NASA EONET](https://eonet.gsfc.nasa.gov/).
+- Datos de clima: [NOAA NCEI](https://www.ncei.noaa.gov/).
+- Datos de incendios: [NASA EONET](https://eonet.gsfc.nasa.gov/).
+- Portada: ilustración original del repositorio ([docs/img/portada.svg](docs/img/portada.svg)).

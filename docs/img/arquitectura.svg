@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 644" width="1200" height="644" role="img" aria-labelledby="titulo desc" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle">
+  <title id="titulo">Arquitectura prevista del pipeline</title>
+  <desc id="desc">Airbyte trae los datos de NOAA NCEI y NASA EONET y los carga sin transformar en la capa raw de MotherDuck. dbt los transforma en las capas staging, intermediate y marts, y los prueba. Metabase lee los marts. Prefect dispara primero el sync y después dbt build. Airbyte, Prefect, dbt y Metabase se despliegan en GCP con Terraform.</desc>
+
+  <defs>
+    <linearGradient id="fondo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b0f33"/>
+      <stop offset="1" stop-color="#3a1430"/>
+    </linearGradient>
+    <marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#e6d8f5"/>
+    </marker>
+    <marker id="punta-ambar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#ffb057"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="644" rx="16" fill="url(#fondo)"/>
+
+  <!-- marcos de GCP y MotherDuck -->
+  <rect x="270" y="24" width="906" height="376" rx="18" fill="#ffb057" fill-opacity="0.06" stroke="#ffb057" stroke-width="1.5" stroke-dasharray="8 7"/>
+  <text x="294" y="56" fill="#ffcf87" font-size="20" font-weight="600" text-anchor="start">GCP, con Terraform (previsto)</text>
+  <rect x="270" y="440" width="906" height="180" rx="18" fill="#ffffff" fill-opacity="0.05" stroke="#b79ad6" stroke-width="1.5"/>
+  <text x="723" y="602" fill="#ffffff" font-size="22" font-weight="700">MotherDuck</text>
+
+  <!-- recorrido del dato -->
+  <g fill="none" stroke="#e6d8f5" stroke-width="2.5">
+    <path d="M224 236 C268 236 264 278 309 278" marker-end="url(#punta)"/>
+    <path d="M224 336 C268 336 264 312 309 312" marker-end="url(#punta)"/>
+    <path d="M386 350 V467" marker-end="url(#punta)"/>
+    <path d="M740 350 V439" marker-end="url(#punta)"/>
+    <path d="M476 512 H511" marker-end="url(#punta)"/>
+    <path d="M692 512 H727" marker-end="url(#punta)"/>
+    <path d="M914 512 H949" marker-end="url(#punta)"/>
+    <path d="M1054 468 V351" marker-end="url(#punta)"/>
+  </g>
+  <g fill="#e6d8f5" font-size="18">
+    <text x="400" y="426" text-anchor="start">carga</text>
+    <text x="726" y="426" text-anchor="end">transforma y prueba</text>
+    <text x="1042" y="426" text-anchor="end">lee los marts</text>
+  </g>
+
+  <!-- órdenes de Prefect -->
+  <g fill="none" stroke="#ffb057" stroke-width="2.5" stroke-dasharray="7 6">
+    <path d="M410 154 V239" marker-end="url(#punta-ambar)"/>
+    <path d="M740 154 V239" marker-end="url(#punta-ambar)"/>
+  </g>
+  <g fill="#ffcf87" font-size="20" font-weight="600" text-anchor="start">
+    <text x="424" y="204">1. sync</text>
+    <text x="754" y="204">2. dbt build</text>
+  </g>
+
+  <!-- Prefect -->
+  <rect x="300" y="74" width="846" height="80" rx="14" fill="#7a1f2b" stroke="#e08a94" stroke-width="1.5"/>
+  <text x="723" y="108" fill="#ffffff" font-size="24" font-weight="700">Prefect</text>
+  <text x="723" y="137" fill="#ffd9dd" font-size="18">orquestación</text>
+
+  <!-- fuentes -->
+  <g fill="#ffcf87" stroke="#b8863f" stroke-width="1.5">
+    <rect x="24" y="200" width="200" height="72" rx="12"/>
+    <rect x="24" y="300" width="200" height="72" rx="12"/>
+  </g>
+  <g fill="#1b0f33" font-size="21" font-weight="700">
+    <text x="124" y="232">NOAA NCEI</text>
+    <text x="124" y="332">NASA EONET</text>
+  </g>
+  <g fill="#1b0f33" font-size="18">
+    <text x="124" y="257">clima</text>
+    <text x="124" y="357">incendios</text>
+  </g>
+
+  <!-- servicios -->
+  <g fill="#33204f" stroke="#b79ad6" stroke-width="1.5">
+    <rect x="310" y="240" width="200" height="110" rx="14"/>
+    <rect x="620" y="240" width="240" height="110" rx="14"/>
+    <rect x="920" y="240" width="220" height="110" rx="14"/>
+  </g>
+  <g fill="#ffffff" font-size="24" font-weight="700">
+    <text x="410" y="290">Airbyte</text>
+    <text x="740" y="290">dbt</text>
+    <text x="1030" y="290">Metabase</text>
+  </g>
+  <g fill="#d9c7ef" font-size="18">
+    <text x="410" y="321">extracción y carga</text>
+    <text x="740" y="321">transformación y tests</text>
+    <text x="1030" y="321">dashboard</text>
+  </g>
+
+  <!-- capas -->
+  <g stroke="#b79ad6" stroke-width="1.5">
+    <rect x="296" y="468" width="180" height="88" rx="10" fill="#2c1a45"/>
+    <rect x="512" y="468" width="180" height="88" rx="10" fill="#3d2458"/>
+    <rect x="728" y="468" width="186" height="88" rx="10" fill="#4f2d68"/>
+    <rect x="950" y="468" width="208" height="88" rx="10" fill="#ffb057" stroke="#fff1cf" stroke-width="2"/>
+  </g>
+  <g fill="#ffffff" font-size="21" font-weight="600">
+    <text x="386" y="504">raw</text>
+    <text x="602" y="504">staging</text>
+    <text x="821" y="504">intermediate</text>
+  </g>
+  <g fill="#d9c7ef" font-size="18">
+    <text x="386" y="534">sin transformar</text>
+    <text x="602" y="534">datos limpios</text>
+    <text x="821" y="534">cálculos previos</text>
+  </g>
+  <text x="1054" y="504" fill="#1b0f33" font-size="23" font-weight="700">★ marts</text>
+  <text x="1054" y="534" fill="#1b0f33" font-size="18" font-weight="600">por estado y mes</text>
+</svg>
