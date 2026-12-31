@@ -1,0 +1,23 @@
+[
+  {
+    "DATE": "2020-07-01",
+    "STATION": "USW00023174",
+    "TMAX": "21.7",
+    "TMIN": "17.2",
+    "NAME": "LOS ANGELES INTERNATIONAL AIRPORT, CA US"
+  },
+  {
+    "DATE": "2020-07-02",
+    "STATION": "USW00023174",
+    "TMAX": "23.3",
+    "TMIN": "16.7",
+    "NAME": "LOS ANGELES INTERNATIONAL AIRPORT, CA US"
+  },
+  {
+    "DATE": "2020-07-03",
+    "STATION": "USW00023174",
+    "TMAX": "22.2",
+    "TMIN": "16.1",
+    "NAME": "LOS ANGELES INTERNATIONAL AIRPORT, CA US"
+  }
+]

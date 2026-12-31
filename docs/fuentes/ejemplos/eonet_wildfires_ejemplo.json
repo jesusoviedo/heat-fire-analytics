@@ -1,0 +1,20 @@
+{
+  "events": [
+    {
+      "id": "EONET_6576",
+      "title": "Bear Creek Wildfire, Hinsdale, Colorado",
+      "closed": "2023-11-27T00:00:00Z",
+      "categories": [{ "id": "wildfires", "title": "Wildfires" }],
+      "sources": [{ "id": "IRWIN", "url": "https://irwin.doi.gov/observer/" }],
+      "geometry": [
+        {
+          "magnitudeValue": 1102.00,
+          "magnitudeUnit": "acres",
+          "date": "2023-07-30T14:05:00Z",
+          "type": "Point",
+          "coordinates": [-107.29995, 37.521333]
+        }
+      ]
+    }
+  ]
+}
