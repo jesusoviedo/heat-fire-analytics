@@ -1,6 +1,8 @@
 # Calor extremo e incendios forestales
 `heat-fire-analytics`
 
+![Python >=3.14](https://img.shields.io/badge/Python-%3E%3D3.14-3776AB?style=flat&logo=python&logoColor=white) [![Licencia MIT](https://img.shields.io/badge/Licencia-MIT-green?style=flat)](LICENSE) ![Airbyte](https://img.shields.io/badge/Airbyte-615EFF?style=flat&logo=airbyte&logoColor=white) ![MotherDuck](https://img.shields.io/badge/MotherDuck-FFDE00?style=flat) ![dbt](https://img.shields.io/badge/dbt-FF694B?style=flat) ![Prefect](https://img.shields.io/badge/Prefect-070E10?style=flat&logo=prefect&logoColor=white) ![Metabase](https://img.shields.io/badge/Metabase-509EE3?style=flat&logo=metabase&logoColor=white) ![Terraform](https://img.shields.io/badge/Terraform-844FBA?style=flat&logo=terraform&logoColor=white)
+
 ![Atardecer de calor extremo sobre cerros, con una línea de fuego y humo en el horizonte](docs/img/portada.svg)
 
 Pipeline de datos que cruza los días de calor extremo con los incendios en EE. UU., por estado y mes. Es el proyecto final del curso Introducción a la Integración de Datos de la Maestría en Inteligencia Artificial y Análisis de Datos.
