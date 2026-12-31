@@ -1,0 +1,11 @@
+# El token no va en este archivo: se lee de la variable de entorno MOTHERDUCK_TOKEN.
+heat_fire:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "md:heat_fire"
+      schema: main
+      threads: 4
+      settings:
+        TimeZone: UTC

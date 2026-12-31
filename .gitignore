@@ -1,0 +1,19 @@
+# Secretos locales
+.env
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+
+# dbt
+target/
+dbt_packages/
+dbt_internal_packages/
+logs/
+.user.yml
+
+# Terraform
+.terraform/
+*.tfstate*
+*.tfvars
