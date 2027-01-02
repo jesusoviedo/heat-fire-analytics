@@ -92,8 +92,9 @@ Para preparar GCP y desplegar Airbyte, seguir la [guía de despliegue](docs/desp
 | Jesus Oviedo Riquelme | [@jesusoviedo](https://github.com/jesusoviedo) |
 | Gabriela Velázquez | [@VSGA17](https://github.com/VSGA17) |
 | Miguel Angel Vera | [@Miguev83](https://github.com/Miguev83) |
+| Sofía Rivas Gaona | [@Hopiitas](https://github.com/Hopiitas) |
 
-Faltan Liz Torres y Sofía Rivas Gaona.
+Falta Liz Torres.
 
 ## Licencia
 
