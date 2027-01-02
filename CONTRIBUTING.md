@@ -9,8 +9,14 @@ Nadie sube cambios directo a ninguna de las dos.
 
 ## Cómo aportar
 
-1. Crear una rama desde `develop`, una por tarea, con el prefijo `feature/`, `fix/` o `docs/`. Por ejemplo, `feature/airbyte-eonet`.
-2. Abrir un pull request (PR) hacia `develop`.
+1. Crear una rama con tu nombre desde `develop`. Por ejemplo, `jesus`.
+2. Abrir un pull request (PR) por día hacia `develop`, y unirlo con el método Merge.
+3. Después de cada merge, actualizar la rama:
+
+```bash
+git fetch origin
+git merge origin/develop
+```
 
 A `main` solo se llega con un PR desde `develop`.
 
