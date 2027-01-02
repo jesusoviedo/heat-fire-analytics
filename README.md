@@ -76,6 +76,16 @@ Airbyte copia los datos de las dos fuentes a MotherDuck sin transformarlos. dbt 
 
 Pendiente.
 
+## Autores
+
+| Nombre | GitHub |
+|---|---|
+| Jesus Oviedo Riquelme | [@jesusoviedo](https://github.com/jesusoviedo) |
+| Gabriela Velázquez | [@VSGA17](https://github.com/VSGA17) |
+| Miguel Angel Vera | [@Miguev83](https://github.com/Miguev83) |
+
+Faltan Liz Torres y Sofía Rivas Gaona.
+
 ## Licencia
 
 El código se distribuye con la [licencia MIT](LICENSE).
