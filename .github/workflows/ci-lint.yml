@@ -1,0 +1,42 @@
+# Lint de los YAML de Airbyte con yamllint, que se activa cuando haya algún archivo.
+# Falta: el lint de las consultas SQL de Metabase.
+name: CI lint
+
+on:
+  pull_request:
+    branches: [develop, main]
+    paths:
+      - "metabase/**"
+      - "airbyte/**"
+      - ".github/workflows/ci-lint.yml"
+  push:
+    branches: [develop]
+    paths:
+      - "metabase/**"
+      - "airbyte/**"
+      - ".github/workflows/ci-lint.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # Sin caché: mientras no haya YAML, uv no descarga nada y no habría qué guardar
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: false
+
+      # Perfil relaxed: el predeterminado falla por líneas largas, comunes en los manifiestos
+      - name: Revisar los YAML de Airbyte
+        run: |
+          if [ -n "$(find airbyte -type f \( -name '*.yaml' -o -name '*.yml' \))" ]; then
+            uvx yamllint@1.38.0 -d relaxed airbyte/
+          else
+            echo "Todavía no hay archivos YAML en airbyte/"
+          fi
+
+      # TODO: sqlfluff sobre metabase/ con dialecto duckdb, cuando haya consultas en metabase/queries/

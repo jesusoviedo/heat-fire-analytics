@@ -1,0 +1,40 @@
+# CI de dbt: instala dbt con uv, descarga los paquetes y parsea el proyecto, sin conectarse a MotherDuck.
+# Falta: construir los modelos y correr sus tests con dbt build.
+name: CI dbt
+
+on:
+  pull_request:
+    branches: [develop, main]
+    paths:
+      - "heat_fire/**"
+      - ".github/workflows/ci-dbt.yml"
+  push:
+    branches: [develop]
+    paths:
+      - "heat_fire/**"
+      - ".github/workflows/ci-dbt.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  dbt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Instalar dbt
+        run: uv sync --locked
+
+      - name: Descargar los paquetes de dbt
+        working-directory: heat_fire
+        run: uv run --locked dbt deps
+
+      - name: Parsear el proyecto
+        working-directory: heat_fire
+        run: uv run --locked dbt parse
+
+      # TODO: dbt build en un schema dev, con MOTHERDUCK_TOKEN como secret del repo.
+      # Falta cargar el secret, y todavía no hay modelos ni datos en raw.

@@ -1,0 +1,23 @@
+# Deploy a producción. Por ahora solo se lanza a mano y avisa que no está implementado.
+# Falta: la infraestructura, el flow de Prefect, el dashboard y el disparo automático.
+name: Deploy
+
+# TODO: disparar también al hacer merge a main (push a main), cuando haya algo que desplegar
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Avisar que el deploy no está implementado
+        run: echo "El deploy todavía no está implementado."
+
+      # TODO: autenticar a GCP con Workload Identity Federation (agrega el permiso id-token: write)
+      # TODO: terraform apply de terraform/
+      # TODO: desplegar el flow de Prefect de orchestration/
+      # TODO: publicar el dashboard de Metabase con metabase-cli

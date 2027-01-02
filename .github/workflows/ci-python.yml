@@ -1,0 +1,40 @@
+# CI de Python: instala uv, Python y las dependencias bloqueadas en uv.lock.
+# Falta: ruff, que no está configurado, y pytest, porque todavía no hay tests.
+name: CI Python
+
+on:
+  pull_request:
+    branches: [develop, main]
+    paths:
+      - "orchestration/**"
+      - "tests/**"
+      - "pyproject.toml"
+      - ".github/workflows/ci-python.yml"
+  push:
+    branches: [develop]
+    paths:
+      - "orchestration/**"
+      - "tests/**"
+      - "pyproject.toml"
+      - ".github/workflows/ci-python.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v10.4.2
+
+      # La versión sale de .python-version, que cumple requires-python de pyproject.toml
+      - name: Instalar Python
+        run: uv python install
+
+      - name: Instalar dependencias
+        run: uv sync --locked
+
+      # TODO: correr ruff (check y format --check) cuando se agregue y configure en pyproject.toml
+      # TODO: correr pytest cuando haya tests; hoy no encuentra ninguno y termina con código 5
