@@ -9,10 +9,10 @@ El proyecto une dos fuentes por estado de EE. UU. y mes: NOAA aporta los días d
 | Detalle | Una fila por estación y mes | Un evento por incendio, con fecha y coordenadas |
 | Estado de EE. UU. | CDO permite filtrar por estado; Access Data Service, no | No lo trae: se obtiene de las coordenadas |
 | Desde cuándo | Pendiente de confirmar | Junio de 2015 |
-| Pruebas | Access Data Service probada; CDO pendiente del token | Probada |
+| Pruebas | Access Data Service y CDO probadas | Probada |
 | Ficha | [noaa_cdo.md](noaa_cdo.md) | [nasa_eonet.md](nasa_eonet.md) |
 | Respuesta de ejemplo | [noaa_ads_daily_ejemplo.json](ejemplos/noaa_ads_daily_ejemplo.json) | [eonet_wildfires_ejemplo.json](ejemplos/eonet_wildfires_ejemplo.json) |
 
 Airbyte no tiene un conector oficial para ninguna de las dos. Los conectores se arman con Connector Builder y se guardan como YAML, sin keys, en [airbyte/](../../airbyte/README.md).
 
-**Decisión abierta:** cuál de las dos APIs de NOAA usa el conector. La comparación está en [su ficha](noaa_cdo.md#qué-es-y-para-qué-la-usamos).
+**Decisión (01/01/2027):** el conector usa la CDO API v2. La comparación está en [su ficha](noaa_cdo.md#qué-es-y-para-qué-la-usamos).

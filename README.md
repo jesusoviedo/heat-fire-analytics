@@ -66,7 +66,7 @@ Para aportar, leé [CONTRIBUTING.md](CONTRIBUTING.md).
 
 - [x] Estructura del repositorio
 - [x] Primera versión de las fichas de las fuentes
-- [ ] Elegir la API de NOAA
+- [x] Elegir la API de NOAA
 - [ ] Conectores de Airbyte
 - [ ] Modelos y tests de dbt
 - [ ] Flujo de Prefect
