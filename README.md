@@ -45,6 +45,8 @@ Airbyte copia los datos de las dos fuentes a MotherDuck sin transformarlos. dbt 
 | `tests/` | Tests de Python |
 | `.github/workflows/` | Automatizaciones de GitHub Actions |
 
+Para aportar, leé [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Stack
 
 | Tarea | Herramienta |
