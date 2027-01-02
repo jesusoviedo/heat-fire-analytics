@@ -24,7 +24,7 @@ fi
 
 # La marca se crea solo si la instalación terminó bien, para reintentarla si falló
 if [[ ! -f "$marca" ]]; then
-    abctl local install --no-browser
+    abctl local install --no-browser --low-resource-mode
     touch "$marca"
 else
     docker start airbyte-abctl-control-plane

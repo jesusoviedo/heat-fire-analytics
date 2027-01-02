@@ -11,9 +11,8 @@ terraform {
     }
   }
 
-  # El backend no admite variables
+  # El backend no admite variables: el bucket lo pasa make tf-init
   backend "gcs" {
-    bucket = "heat-fire-analytics-rj92-tfstate"
     prefix = "terraform/state"
   }
 }

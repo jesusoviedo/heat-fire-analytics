@@ -39,5 +39,5 @@ jobs:
 
       # TODO: autenticar a GCP con Workload Identity Federation (sin claves de cuenta de servicio).
       # Falta crear el proyecto de GCP, el pool de identidades y la cuenta de servicio.
-      # TODO: correr terraform plan y comentarlo en el PR. Necesita la autenticación de arriba
-      # y que la cuenta del workflow pueda leer el estado en el bucket de GCS.
+      # TODO: correr terraform plan y comentarlo en el PR. Necesita la autenticación de arriba,
+      # las variables TF_VAR_*, el bucket del estado en -backend-config y permiso para leerlo.
