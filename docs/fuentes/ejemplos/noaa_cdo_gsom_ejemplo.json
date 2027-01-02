@@ -1,0 +1,46 @@
+{
+  "metadata": {
+    "resultset": {
+      "offset": 1,
+      "count": 6605,
+      "limit": 5
+    }
+  },
+  "results": [
+    {
+      "date": "2020-01-01T00:00:00",
+      "datatype": "DX90",
+      "station": "GHCND:USC00040136",
+      "attributes": ",7",
+      "value": 0
+    },
+    {
+      "date": "2020-01-01T00:00:00",
+      "datatype": "DX90",
+      "station": "GHCND:USC00040192",
+      "attributes": ",7",
+      "value": 0
+    },
+    {
+      "date": "2020-01-01T00:00:00",
+      "datatype": "DX90",
+      "station": "GHCND:USC00040212",
+      "attributes": ",7",
+      "value": 0
+    },
+    {
+      "date": "2020-01-01T00:00:00",
+      "datatype": "DX90",
+      "station": "GHCND:USC00040232",
+      "attributes": ",7",
+      "value": 0
+    },
+    {
+      "date": "2020-01-01T00:00:00",
+      "datatype": "DX90",
+      "station": "GHCND:USC00040343",
+      "attributes": ",7",
+      "value": 0
+    }
+  ]
+}

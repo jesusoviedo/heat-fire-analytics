@@ -1,0 +1,43 @@
+# CI de Terraform: revisa el formato y valida la configuración, sin backend ni acceso a GCP.
+# Falta: el plan comentado en el PR y la autenticación a GCP.
+name: CI Terraform
+
+on:
+  pull_request:
+    branches: [develop, main]
+    paths:
+      - "terraform/**"
+      - ".github/workflows/ci-terraform.yml"
+  push:
+    branches: [develop]
+    paths:
+      - "terraform/**"
+      - ".github/workflows/ci-terraform.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: terraform
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: hashicorp/setup-terraform@v4
+
+      - name: Revisar el formato
+        run: terraform fmt -check -recursive
+
+      - name: Inicializar sin backend
+        run: terraform init -backend=false -input=false
+
+      - name: Validar
+        run: terraform validate
+
+      # TODO: autenticar a GCP con Workload Identity Federation (sin claves de cuenta de servicio).
+      # Falta crear el proyecto de GCP, el pool de identidades y la cuenta de servicio.
+      # TODO: correr terraform plan y comentarlo en el PR. Necesita la autenticación de arriba,
+      # las variables TF_VAR_*, el bucket del estado en -backend-config y permiso para leerlo.
