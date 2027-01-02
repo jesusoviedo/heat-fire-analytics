@@ -28,6 +28,8 @@ A `main` solo se llega con un PR desde `develop`.
 
 ## Antes de abrir el PR
 
+Quien use Claude Code puede escribir `/preparar-pr`, que corre los chequeos del CI y redacta el PR (ver [uso de IA](docs/uso-de-ia.md)).
+
 Correr los tests:
 
 ```bash

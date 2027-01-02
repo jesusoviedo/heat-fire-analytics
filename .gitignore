@@ -1,7 +1,7 @@
 # Secretos locales
 .env
 
-# Enunciado del proyecto, solo local
+# Contexto del proyecto
 contexto/
 
 # Python
@@ -20,3 +20,6 @@ logs/
 .terraform/
 *.tfstate*
 *.tfvars
+
+# Claude Code: permisos personales
+.claude/settings.local.json

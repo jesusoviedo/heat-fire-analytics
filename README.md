@@ -46,8 +46,11 @@ Airbyte copia los datos de las dos fuentes a MotherDuck sin transformarlos. dbt 
 | [docs/](docs/README.md) | Documentación, con las fichas de las fuentes |
 | `tests/` | Tests de Python |
 | `.github/workflows/` | Automatizaciones de GitHub Actions |
+| `.claude/skills/` | Skills de Claude Code del proyecto |
 
 Para aportar, leé [CONTRIBUTING.md](CONTRIBUTING.md).
+
+En el proyecto se usan herramientas de IA; cuáles y para qué está en [docs/uso-de-ia.md](docs/uso-de-ia.md).
 
 ## Stack
 
