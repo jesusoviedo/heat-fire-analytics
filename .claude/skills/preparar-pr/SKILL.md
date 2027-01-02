@@ -65,6 +65,12 @@ Sin líneas de atribución a la IA. Si parte del cambio se hizo con IA y no figu
 Mostrar el título y el texto, y esperar la confirmación. Recién entonces:
 
 - `git push -u origin <rama>`
-- `gh pr create --base develop`, con ese título y ese texto. Si la rama ya tiene un PR abierto (`gh pr view`), el push lo actualiza: ofrecer actualizar el texto con `gh pr edit`.
+- `gh pr create --base develop`, con ese título y ese texto.
+
+Para saber si la rama ya tiene un PR, usar `gh pr view --json number,state,url`. Si hay uno abierto, el push lo actualiza: ofrecer actualizar el título y el texto con la API, porque `gh pr view` sin `--json` y `gh pr edit` fallan en algunas versiones de `gh`.
+
+```bash
+gh api -X PATCH "repos/{owner}/{repo}/pulls/<número>" -f title="<título>" -F body=@<archivo con el texto>
+```
 
 El grupo abre un PR por día, y cada uno necesita la aprobación de otro integrante.
