@@ -2,6 +2,8 @@
 
 Esta carpeta reúne la documentación del proyecto.
 
+La preparación de GCP y el despliegue de Airbyte están en [despliegue-gcp.md](despliegue-gcp.md).
+
 | Carpeta | Contenido |
 |---|---|
 | [fuentes/](fuentes/README.md) | Una ficha por cada fuente de datos, con ejemplos de respuestas |

@@ -78,6 +78,8 @@ Para aportar, leé [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Pendiente.
 
+Para preparar GCP y desplegar Airbyte, seguir la [guía de despliegue](docs/despliegue-gcp.md).
+
 ## Autores
 
 | Nombre | GitHub |

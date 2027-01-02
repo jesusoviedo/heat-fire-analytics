@@ -1,1 +1,7 @@
-# Plantilla de variables: copiar a terraform.tfvars y completar. Git ignora terraform.tfvars.
+# Plantilla de variables: copiar a terraform.tfvars y descomentar solo lo que se quiera cambiar.
+# Git ignora terraform.tfvars. Los valores de abajo son los predeterminados.
+
+# project_id   = "heat-fire-analytics-rj92"
+# region       = "us-central1"
+# zone         = "us-central1-a"
+# tipo_maquina = "e2-standard-4"
